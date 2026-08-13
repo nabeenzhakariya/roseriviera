@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose Riviera — Boutique</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap');
+:root{--rose:#9a5362;--cream:#fbf7f4;--ink:#30252a;--muted:#76686d}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);background:var(--cream);font-family:Montserrat,Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:rgba(251,247,244,.94);backdrop-filter:blur(10px);border-bottom:1px solid #eadfe1}
+.nav{max-width:1200px;margin:auto;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.logo{font:600 34px "Cormorant Garamond",serif;letter-spacing:1px}.logo span{color:var(--rose)}
+nav a{margin:0 14px;text-decoration:none;color:var(--ink);font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.cart{border:1px solid #d8c8cc;padding:10px 15px;border-radius:30px;background:white;cursor:pointer}
+.hero{min-height:650px;display:grid;place-items:center;text-align:center;padding:80px 24px;background:linear-gradient(rgba(48,37,42,.18),rgba(48,37,42,.18)),url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-inner{color:white;max-width:700px}.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:12px}.hero h1{font:600 76px/0.95 "Cormorant Garamond",serif;margin:18px 0}.hero p{font-size:15px;letter-spacing:.5px}.btn{display:inline-block;margin-top:24px;padding:14px 28px;background:white;color:var(--ink);text-decoration:none;text-transform:uppercase;letter-spacing:2px;font-size:11px}
+section{max-width:1200px;margin:auto;padding:85px 24px}.section-head{text-align:center;margin-bottom:42px}.section-head h2{font:600 48px "Cormorant Garamond",serif;margin:8px}.section-head p{color:var(--muted);font-size:13px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.product{background:white}.product img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}.info{padding:17px}.info h3{font:500 23px "Cormorant Garamond",serif;margin:0 0 7px}.price{font-size:13px;color:var(--rose);font-weight:600}.add{width:100%;margin-top:13px;border:1px solid #ddcdd1;background:white;padding:11px;cursor:pointer;text-transform:uppercase;letter-spacing:1px;font-size:10px}
+.story{background:#f2e7e8;max-width:none}.story-inner{max-width:1000px;margin:auto;text-align:center;padding:85px 24px}.story h2{font:600 52px "Cormorant Garamond",serif;margin:0 0 15px}.story p{max-width:650px;margin:auto;color:#66575d;line-height:1.9;font-size:14px}
+footer{background:#30252a;color:white;text-align:center;padding:55px 24px}.footer-logo{font:600 40px "Cormorant Garamond",serif}.footer-logo span{color:#d995a3}.social{margin:18px 0;color:#d9c7cc;font-size:12px;letter-spacing:2px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#30252a;color:white;padding:13px 22px;border-radius:30px;font-size:12px;transition:.3s;z-index:30}.show{transform:translateX(-50%) translateY(0)!important}
+@media(max-width:800px){nav{display:none}.hero h1{font-size:58px}.products{grid-template-columns:repeat(2,1fr)}section{padding:65px 16px}.section-head h2{font-size:42px}}
+@media(max-width:480px){.products{grid-template-columns:1fr 1fr;gap:10px}.info{padding:12px}.info h3{font-size:19px}.hero{min-height:570px}}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<div class="logo">Rose <span>Riviera</span></div>
+<nav><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#contact">Contact</a></nav>
+<button class="cart" onclick="showCart()">Bag (<span id="count">0</span>)</button>
+</div>
+</header>
+
+<main>
+<div class="hero">
+<div class="hero-inner">
+<div class="eyebrow">The New Collection</div>
+<h1>Elegance, Reimagined.</h1>
+<p>Curated feminine pieces made for the woman who wants to feel effortlessly beautiful.</p>
+<a class="btn" href="#shop">Shop Collection</a>
+</div>
+</div>
+
+<section id="shop">
+<div class="section-head"><div class="eyebrow" style="color:#9a5362">Rose Riviera</div><h2>Featured Collection</h2><p>Timeless silhouettes. Romantic details. Your new favourites.</p></div>
+<div class="products">
+<div class="product"><img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=900&q=85"><div class="info"><h3>Amélie Dress</h3><div class="price">RM 159.00</div><button class="add" onclick="add('Amélie Dress')">Add to Bag</button></div></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=900&q=85"><div class="info"><h3>Riviera Blouse</h3><div class="price">RM 119.00</div><button class="add" onclick="add('Riviera Blouse')">Add to Bag</button></div></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1496217590455-aa63a8350eea?auto=format&fit=crop&w=900&q=85"><div class="info"><h3>Rosé Skirt</h3><div class="price">RM 129.00</div><button class="add" onclick="add('Rosé Skirt')">Add to Bag</button></div></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=85"><div class="info"><h3>Celeste Set</h3><div class="price">RM 189.00</div><button class="add" onclick="add('Celeste Set')">Add to Bag</button></div></div>
+</div>
+</section>
+
+<div class="story" id="story"><div class="story-inner">
+<div class="eyebrow" style="color:#9a5362">Our Philosophy</div><h2>Made to make you feel beautiful.</h2>
+<p>Rose Riviera is a contemporary boutique built around feminine elegance, confidence and effortless style. Every piece is selected to become something you reach for again and again.</p>
+</div></div>
+
+<section id="contact">
+<div class="section-head"><div class="eyebrow" style="color:#9a5362">Stay in touch</div><h2>Come say hello.</h2><p>Instagram · WhatsApp · Email</p></div>
+</section>
+</main>
+
+<footer><div class="footer-logo">Rose <span>Riviera</span></div><div class="social">FOLLOW US · @ROSERIVIERA</div><small>© 2026 Rose Riviera. All rights reserved.</small></footer>
+<div id="toast">Added to your bag ♡</div>
+
+<script>
+let count=0;
+function add(name){count++;document.getElementById('count').textContent=count;let t=document.getElementById('toast');t.textContent=name+' added to your bag ♡';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function showCart(){alert(count?`Your bag has ${count} item${count>1?'s':''}.`:'Your bag is empty.')}
+</script>
+</body>
+</html>
